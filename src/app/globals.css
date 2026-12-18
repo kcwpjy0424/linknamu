@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ecfdf5;
-  --foreground: #171717;
+  --background: #fffaf3; /* 크림색 */
+  --foreground: #292524; /* 따뜻한 짙은 회갈색 */
 }
 
 @theme inline {
@@ -10,9 +10,39 @@
   --color-foreground: var(--foreground);
 }
 
+@theme {
+  /* 기본 글꼴: Pretendard(layout.tsx에서 불러옴), 없으면 시스템 한글 글꼴 */
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  /* 프로필 사진: 아래로 은은하게 떨어지는 따뜻한 그림자 */
+  --shadow-avatar:
+    0 14px 34px -12px rgb(190 100 50 / 0.45), 0 4px 10px -4px rgb(120 60 20 / 0.18);
+
+  /* 링크 카드(글래스): 위쪽 안쪽 하이라이트 + 옅은 바깥 그림자 */
+  --shadow-glass:
+    inset 0 1px 0 rgb(255 255 255 / 0.75), 0 8px 24px -14px rgb(120 60 20 / 0.28);
+  --shadow-glass-hover:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 12px 28px -14px rgb(120 60 20 / 0.34);
+}
+
 body {
-  background: linear-gradient(180deg, var(--background) 0%, #ffffff 60%);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family:
-    "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+/* 배경: 크림색 → 연한 살구색 그라데이션에 부드러운 빛 번짐을 겹칩니다.
+   화면에 고정해 두어 스크롤해도 움직이지 않고, 글래스 카드 뒤로 은은하게 비칩니다. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 12% 8%, rgb(255 238 214 / 0.95), transparent 70%),
+    radial-gradient(45% 35% at 100% 55%, rgb(255 205 178 / 0.55), transparent 70%),
+    radial-gradient(55% 40% at 0% 95%, rgb(255 214 190 / 0.5), transparent 70%),
+    linear-gradient(170deg, #fffaf3 0%, #fff1e4 50%, #ffe4d1 100%);
 }

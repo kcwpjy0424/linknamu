@@ -9,7 +9,7 @@ export default function LinkList({
   counts: Record<string, number> | null;
 }) {
   return (
-    <ul className="flex w-full flex-col gap-3">
+    <ul className="flex w-full flex-col gap-4">
       {links.map((link) => (
         <li key={link.id}>
           <LinkCard link={link} clicks={counts ? (counts[link.id] ?? 0) : undefined} />

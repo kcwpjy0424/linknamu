@@ -15,12 +15,12 @@ async function LinksWithCounts() {
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col items-center px-6 py-14 sm:py-20">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center px-7 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28">
       {/* 상단: 원형 프로필 사진 · 이름 · 한 줄 소개 */}
       <ProfileHeader profile={profile} />
 
       {/* 하단: 링크 카드 목록(세로 배치) */}
-      <section className="mt-10 w-full" aria-label="링크 카드 목록">
+      <section className="mt-12 w-full sm:mt-14" aria-label="링크 카드 목록">
         <Suspense fallback={<LinkList links={links} counts={null} />}>
           <LinksWithCounts />
         </Suspense>

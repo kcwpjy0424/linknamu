@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+// Pretendard: 페이지에 쓰인 글자가 들어 있는 조각만 내려받는 방식(dynamic subset)이라 가볍습니다.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 import { profile } from "@/data/profile";
 
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ecfdf5",
+  themeColor: "#fffaf3",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
