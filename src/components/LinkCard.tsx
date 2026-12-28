@@ -17,14 +17,25 @@ function recordClick(linkId: string) {
   }).catch(() => {});
 }
 
-export default function LinkCard({ link, clicks }: { link: LinkItem; clicks?: number }) {
+export default function LinkCard({
+  link,
+  clicks,
+  onClick,
+}: {
+  link: LinkItem;
+  clicks: number;
+  onClick?: () => void;
+}) {
   // 웹 주소만 새 탭으로 엽니다. mailto: 등을 새 탭으로 열면 빈 탭이 남을 수 있습니다.
   const isWebUrl = /^https?:\/\//i.test(link.url);
   return (
     <a
       href={link.url}
       {...(isWebUrl && { target: "_blank", rel: "noopener noreferrer" })}
-      onClick={() => recordClick(link.id)}
+      onClick={() => {
+        recordClick(link.id); // DB의 클릭 수 +1
+        onClick?.(); // 화면의 숫자도 바로 +1
+      }}
       className="relative flex w-full items-center justify-center rounded-2xl border border-white/70 bg-white/45 px-14 py-4 text-[0.9375rem] font-medium text-stone-700 shadow-glass backdrop-blur-md backdrop-saturate-150 transition duration-300 ease-out hover:-translate-y-px hover:bg-white/65 hover:shadow-glass-hover focus-visible:ring-2 focus-visible:ring-orange-300/70 focus-visible:outline-none active:translate-y-0 active:bg-white/55 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <span className="truncate">
@@ -35,14 +46,11 @@ export default function LinkCard({ link, clicks }: { link: LinkItem; clicks?: nu
         )}
         {link.title}
       </span>
-      {typeof clicks === "number" && (
-        <span
-          className="absolute right-5 text-xs font-normal text-stone-400 tabular-nums"
-          aria-label={`클릭 ${clicks}회`}
-        >
-          {clicks.toLocaleString()}
-        </span>
-      )}
+      {/* 클릭 수: 카드 오른쪽의 작은 글자(예: 42회) */}
+      <span className="absolute right-5 text-xs font-normal text-stone-400 tabular-nums">
+        <span className="sr-only">클릭 </span>
+        {clicks.toLocaleString("ko-KR")}회
+      </span>
     </a>
   );
 }

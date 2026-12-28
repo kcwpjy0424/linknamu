@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import { links } from "@/data/profile";
 import { getClickCounts, incrementClick } from "@/lib/clicks";
 
@@ -28,6 +28,13 @@ export async function POST(request: Request) {
 
 // GET /api/click → { counts: { [linkId]: number } }
 export async function GET() {
-  const counts = await getClickCounts();
-  return NextResponse.json({ counts });
+  // 빌드 때 미리 만들어 두지 않고, 요청마다 DB에서 새로 읽습니다.
+  await connection();
+  try {
+    const counts = await getClickCounts();
+    return NextResponse.json({ counts }, { headers: { "Cache-Control": "no-store" } });
+  } catch (err) {
+    console.error("[api/click] 클릭 수 조회 실패", err);
+    return NextResponse.json({ error: "클릭 수를 불러오지 못했습니다." }, { status: 500 });
+  }
 }

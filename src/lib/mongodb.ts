@@ -13,7 +13,14 @@ const globalForMongo = globalThis as unknown as {
 function getClientPromise(): Promise<MongoClient> | null {
   if (!uri) return null;
   if (!globalForMongo._mongoClientPromise) {
-    globalForMongo._mongoClientPromise = new MongoClient(uri).connect();
+    // 서버를 5초 안에 못 찾으면 실패로 처리해 API가 오래 멈춰 있지 않게 합니다.
+    globalForMongo._mongoClientPromise = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 })
+      .connect()
+      .catch((err) => {
+        // 연결에 실패하면 캐시를 비워 다음 요청에서 다시 연결을 시도합니다.
+        globalForMongo._mongoClientPromise = undefined;
+        throw err;
+      });
   }
   return globalForMongo._mongoClientPromise;
 }
